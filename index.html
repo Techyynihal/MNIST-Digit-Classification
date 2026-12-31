@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MNIST Digit Classification</title>
+<link rel="stylesheet" href="style.css">
+<script src="models.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><strong><span class="mark">✳</span> Digit Lab</strong><a href="https://github.com/Techyynihal/MNIST-Digit-Classification">Source on GitHub ↗</a></header>
+<main>
+<div class="hero"><div><div class="tag">MNIST &nbsp; / &nbsp; PYTORCH CNN</div>
+<h1>Handwritten digit classifier</h1>
+<p>Draw one digit from 0 to 9, upload an image, or try a test sample.</p></div>
+<div class="badge"><b id="accuracy"></b>MNIST test accuracy</div></div>
+<div class="grid">
+<section>
+<div class="line"><h2>Drawing pad</h2><button id="clear">↺ Clear</button></div>
+<div class="pad">
+<canvas id="pad" width="420" height="420" aria-label="Draw a digit here"></canvas>
+<div id="hint">Draw here</div></div>
+<div class="actions">
+<button id="upload">↑ Upload image</button>
+<input hidden type="file" accept="image/png,image/jpeg,image/webp" id="file">
+<button id="predict">Classify digit →</button>
+</div>
+<div id="error" role="alert"></div>
+</section>
+<section>
+<h2>Model prediction</h2>
+<div class="answer" aria-live="polite"><div id="digit">?</div><div><b id="score">Ready to classify</b><p id="detail">Add a digit to see its scores.</p></div></div>
+<div class="line"><h3>Class probabilities</h3><small>0–9</small></div>
+<div id="bars"></div>
+</section>
+</div>
+<section class="samples"><div><h2>Try a sample</h2><p>From the MNIST test set</p></div><div id="choices"></div></section>
+<footer>Images stay in your browser. Scores are model estimates and can be wrong, especially for unclear digits.</footer>
+</main>
+</body></html>
